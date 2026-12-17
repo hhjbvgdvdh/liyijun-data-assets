@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李伊骏 · 数据资产作品集</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#181b22; --panel2:#1f232c; --border:#2a2f3a;
+    --text:#e8ebf0; --sub:#9aa3b2; --accent:#5b8cff; --accent2:#7c5cff;
+    --chip:#232838; --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 15% -10%,#1c2a4a 0%,transparent 55%),
+               radial-gradient(1000px 500px at 100% 0%,#2a1c4a 0%,transparent 50%),
+               var(--bg);
+    color:var(--text); min-height:100vh; padding:48px 20px 80px; line-height:1.5;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{text-align:center;margin-bottom:36px}
+  .avatar{
+    width:80px;height:80px;border-radius:24px;margin:0 auto 18px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;
+    box-shadow:0 10px 30px rgba(91,140,255,.35);
+  }
+  h1{font-size:30px;letter-spacing:.5px;margin-bottom:8px}
+  .sub{color:var(--sub);font-size:14px}
+  .sub b{color:#c7d2e6;font-weight:600}
+  .stats{display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .stat{
+    background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:12px 20px;min-width:96px;
+  }
+  .stat .n{font-size:22px;font-weight:700;color:#fff}
+  .stat .l{font-size:11px;color:var(--sub);margin-top:2px}
+
+  .toolbar{display:flex;gap:12px;margin:30px 0 18px;flex-wrap:wrap}
+  .search{
+    flex:1;min-width:220px;background:var(--panel);border:1px solid var(--border);
+    border-radius:12px;padding:12px 16px;color:var(--text);font-size:14px;outline:none;
+  }
+  .search:focus{border-color:var(--accent)}
+  .search::placeholder{color:#6b7486}
+  .filter-btn{
+    background:var(--panel);border:1px solid var(--border);color:var(--sub);
+    border-radius:12px;padding:0 16px;cursor:pointer;font-size:13px;transition:.2s;
+  }
+  .filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:#fff;background:var(--chip)}
+
+  section{margin-bottom:28px}
+  .sec-title{font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:1.2px;margin:0 4px 12px;display:flex;align-items:center;gap:8px}
+  .sec-title::before{content:"";width:3px;height:14px;background:linear-gradient(var(--accent),var(--accent2));border-radius:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .card{
+    background:linear-gradient(160deg,var(--panel),var(--panel2));
+    border:1px solid var(--border);border-radius:16px;padding:18px;
+    box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .card:hover{transform:translateY(-3px);border-color:#3d5a9e}
+  .card-top{display:flex;align-items:center;gap:10px}
+  .icon{
+    width:38px;height:38px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
+    font-size:17px;font-weight:700;color:#fff;
+  }
+  .i-3d{background:linear-gradient(135deg,#ff7a45,#ff4d6d)}
+  .i-web{background:linear-gradient(135deg,#36d1a0,#1e9e77)}
+  .i-git{background:linear-gradient(135deg,#2b3137,#111)}
+  .i-doc{background:linear-gradient(135deg,#5b8cff,#7c5cff)}
+  .i-data{background:linear-gradient(135deg,#f5a623,#e0711f)}
+  .meta{min-width:0}
+  .title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .host{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .card-actions{display:flex;gap:8px;margin-top:2px}
+  .btn{
+    flex:1;text-align:center;text-decoration:none;font-size:12px;padding:8px;border-radius:9px;cursor:pointer;
+    border:1px solid var(--border);background:#202634;color:#cdd6e6;transition:.2s;
+  }
+  .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.copy:hover{background:#3a4152;border-color:#4a5468;color:#fff}
+  .empty{text-align:center;color:var(--sub);padding:40px 0;font-size:14px}
+  footer{text-align:center;color:#5f6878;font-size:11px;margin-top:40px;border-top:1px solid var(--border);padding-top:20px}
+  .toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#2b3342;border:1px solid #3d4759;color:#fff;padding:10px 20px;border-radius:10px;
+    font-size:13px;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);z-index:99;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar">李</div>
+    <h1>李伊骏 · 数据资产作品集</h1>
+    <p class="sub">《数据资产导论》24 城规 · 学号 <b>202415008943</b></p>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statTotal">14</div><div class="l">作品链接</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">资源类型</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">平台来源</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" class="search" placeholder="搜索标题或网址…">
+    <button class="filter-btn active" data-cat="all">全部</button>
+    <button class="filter-btn" data-cat="3d">3D 场景</button>
+    <button class="filter-btn" data-cat="doc">文档</button>
+    <button class="filter-btn" data-cat="other">其他</button>
+  </div>
+
+  <div id="content"></div>
+
+  <footer>数据来源：金山文档《数据资产导论-24城规》 · 由链接自动聚合生成</footer>
+</div>
+<div class="toast" id="toast">链接已复制</div>
+
+<script>
+let DATA = [];
+
+function catOf(u){
+  if(/csgpc|github/i.test(u)) return 'other';
+  if(/3d|canteen|campus|splatting/i.test(u)) return '3d';
+  if(/workbuddy\.(cn|link)/i.test(u)) return 'doc';
+  return 'other';
+}
+const CAT = [
+  {key:'3d',   name:'3D 场景 / 模型', test:u=>catOf(u)==='3d'},
+  {key:'doc',  name:'WorkBuddy 文档与数据', test:u=>catOf(u)==='doc'},
+  {key:'other',name:'网页与开源项目', test:u=>catOf(u)==='other'}
+];
+function iconFor(u,k){
+  if(/github/i.test(u)) return ['i-git','GH'];
+  if(/csgpc/i.test(u)) return ['i-web','W'];
+  if(/xlsx|data/i.test(u)) return ['i-data','X'];
+  if(k==='3d'||/3d|splatting|canteen|campus/i.test(u)) return ['i-3d','3D'];
+  return ['i-doc','W'];
+}
+function hostOf(u){try{return new URL(u).hostname}catch(e){return u}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function card(item,catKey){
+  const [ic,label]=iconFor(item.url,catKey);
+  return `<div class="card">
+    <div class="card-top">
+      <div class="icon ${ic}">${label}</div>
+      <div class="meta"><div class="title" title="${esc(item.title)}">${esc(item.title)}</div>
+      <div class="host">${esc(item.host||hostOf(item.url))}</div></div>
+    </div>
+    <div class="card-actions">
+      <a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener">打开链接 ↗</a>
+      <button class="btn copy" data-url="${esc(item.url)}">复制</button>
+    </div>
+  </div>`;
+}
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const active=document.querySelector('.filter-btn.active').dataset.cat;
+  let html='',count=0;
+  CAT.forEach(c=>{
+    if(active!=='all'&&active!==c.key) return;
+    const items=DATA.filter(d=>c.test(d.url)&&(!q||(d.title+' '+d.url).toLowerCase().includes(q)));
+    if(!items.length) return;
+    count+=items.length;
+    html+=`<section><div class="sec-title">${c.name} · ${items.length}</div><div class="grid">${items.map(d=>card(d,c.key)).join('')}</div></section>`;
+  });
+  document.getElementById('content').innerHTML = count?html:'<div class="empty">没有匹配的链接</div>';
+  bindCopy();
+}
+function bindCopy(){
+  document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+    navigator.clipboard.writeText(b.dataset.url).then(()=>toast());
+  });
+}
+let tt;
+function toast(){const t=document.getElementById('toast');t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
+document.getElementById('search').addEventListener('input',render);
+document.querySelectorAll('.filter-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');render();
+});
+
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  DATA=d;
+  document.getElementById('statTotal').textContent=d.length;
+  render();
+}).catch(()=>{
+  document.getElementById('content').innerHTML='<div class="empty">数据加载失败，请通过 HTTP 服务打开本页面</div>';
+});
+</script>
+</body>
+</html>
